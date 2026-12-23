@@ -12,19 +12,19 @@ jobs:
     runs-on: ubuntu-20.04
     steps:
       - name: Step 1 | Checkout graphql-docs repo
-        uses: actions/checkout@v3
+        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3.7.0
         with:
           repository: codebgp/graphql-docs
           ssh-key: ${{ secrets.GRAPHQL_DOCS_WRITE_SSH_KEY }}
           path: ./graphql-docs
       - name: Step 2 | Checkout frontend repo
-        uses: actions/checkout@v3
+        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3.7.0
         with:
           repository: codebgp/bgp-data-ui
           ssh-key: ${{ secrets.FRONTEND_WRITE_SSH_KEY }}
           path: ./frontend
       - name: Step 3 | Notify graphql-docs repo that the graphql schema has changed
-        uses: EndBug/add-and-commit@v9
+        uses: EndBug/add-and-commit@a94899bca583c204427a224a7af87c02f9b325d5 # v9.1.4
         with:
           cwd: ./graphql-docs
           author_name: Graphql schema change notifier action
@@ -33,7 +33,7 @@ jobs:
           commit: --allow-empty
           push: -f origin main:graphql-schema-changed
       - name: Step 4 | Notify frontend repo that the graphql schema has changed
-        uses: EndBug/add-and-commit@v9
+        uses: EndBug/add-and-commit@a94899bca583c204427a224a7af87c02f9b325d5 # v9.1.4
         with:
           cwd: ./frontend
           author_name: Graphql schema change notifier action
